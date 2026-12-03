@@ -161,7 +161,7 @@ spec:
       volumes:
         - name: postgres-ca
           secret:
-            secretName: postgres-mobilidade-v2-ca
+            secretName: postgresql-mobilidade-v2-ca
             items:
               - key: ca.crt
                 path: ca.crt
@@ -322,7 +322,7 @@ spec:
       volumes:
         - name: postgres-ca
           secret:
-            secretName: postgres-mobilidade-v2-ca
+            secretName: postgresql-mobilidade-v2-ca
             items:
               - key: ca.crt
                 path: ca.crt
