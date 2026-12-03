@@ -3,6 +3,7 @@ pontos.views - to serve API endpoints
 """
 
 # stop_code
+import logging
 import operator
 from functools import reduce
 from rest_framework.exceptions import ValidationError
@@ -10,10 +11,13 @@ from rest_framework.exceptions import ValidationError
 # etc
 from rest_framework import viewsets
 from rest_framework import permissions
+from mobilidade_rio.middleware import get_client_ip
 from mobilidade_rio.pontos.models import *
 from .serializers import *
 from .paginations import LargePagination
 from .utils import stop_times_parent_or_child
+
+logger = logging.getLogger(__name__)
 
 
 class AgencyViewSet(viewsets.ModelViewSet):
@@ -151,6 +155,15 @@ class StopsViewSet(viewsets.ModelViewSet):
             # if any stop_name len is < 4, return custom error message
             for name in stop_name:
                 if len(name) < 4:
+                    logger.warning(
+                        "ValidationError (400 Bad Request) on %s %s | client_ip=%s "
+                        "invalid stop_name=%r query_params=%r",
+                        self.request.method,
+                        self.request.get_full_path(),
+                        get_client_ip(self.request),
+                        name,
+                        dict(self.request.query_params),
+                    )
                     raise ValidationError(
                         {"stop_name": "stop_name must be at least 4 characters long"}
                         )
