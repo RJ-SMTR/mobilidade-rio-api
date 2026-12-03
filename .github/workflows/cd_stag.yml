@@ -6,7 +6,7 @@ on:
       - "release/*"
       - "hotfix/*"
     paths-ignore:
-      - 'README.md'
+      - "README.md"
 
 env:
   PROJECT_ID: ${{ secrets.GKE_PROJECT }}
@@ -19,7 +19,7 @@ env:
 jobs:
   before:
     name: Check for dependency installation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v2
       - name: Set up Python 3.8
