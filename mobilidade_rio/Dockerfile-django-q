@@ -3,6 +3,8 @@ FROM python:3.8-slim
 # Install virtualenv and create a virtual environment
 RUN pip install --no-cache-dir virtualenv==20.6.0 && virtualenv /env --python=python3.8
 ENV PATH /env/bin:$PATH
+RUN mkdir -p /home/www-data && chown www-data:www-data /home/www-data
+ENV HOME=/home/www-data
 
 # Install pip requirements
 WORKDIR /app

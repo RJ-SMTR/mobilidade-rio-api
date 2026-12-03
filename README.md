@@ -146,10 +146,14 @@ URL base para acessar a aplicação:
 Recomenda-se o [pgAdmin](https://www.pgadmin.org/) para gerenciar o banco de dados.
 
 Nos Deployments de produção, a API e o worker montam `ca.crt` do Secret
-`postgres-mobilidade-v2-ca` em `/etc/postgresql/tls/ca.crt` e usam
+`postgresql-mobilidade-v2-ca` em `/etc/postgresql/tls/ca.crt` e usam
 `DB_SSLMODE=verify-full`. O Secret precisa existir no mesmo namespace dos pods;
 somente `ca.crt` é projetado no container, nunca `ca.key`. O `DB_HOST` deve ser
 o DNS do serviço de escrita do cluster (`-rw`) e corresponder ao certificado.
+As imagens usam `HOME=/home/www-data` para que o libpq não procure certificado
+de cliente no diretório inacessível `/root/.postgresql`. Se a autenticação do
+cluster exigir certificado cliente, configure um certificado próprio para a
+aplicação; não use o certificado de replicação.
 Em desenvolvimento local, o modo SSL padrão é `prefer`; `DB_SSLMODE` e
 `DB_SSLROOTCERT` podem sobrescrever a configuração.
 
