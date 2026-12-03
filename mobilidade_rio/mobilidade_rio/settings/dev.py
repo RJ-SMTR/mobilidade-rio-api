@@ -1,4 +1,5 @@
 from os import getenv
+from .database import postgres_options
 from .base import *
 
 # SECURITY WARNING: keep the secret key used in production secret!
@@ -19,11 +20,12 @@ CORS_ALLOWED_ORIGINS = []
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'ENGINE': 'django.db.backends.postgresql',
         'NAME': getenv("DB_NAME"),
         'USER': getenv("DB_USER"),
         'PASSWORD': getenv("DB_PASSWORD"),
         'HOST': getenv("DB_HOST"),
         'PORT': getenv("DB_PORT"),
+        'OPTIONS': postgres_options(),
     }
 }

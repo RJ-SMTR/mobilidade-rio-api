@@ -24,6 +24,10 @@ spec:
           image: gcr.io/PROJECT_ID/IMAGE_API:TAG
           ports:
             - containerPort: 80
+          volumeMounts:
+            - name: postgres-ca
+              mountPath: /etc/postgresql/tls
+              readOnly: true
           livenessProbe:
             httpGet:
               path: /
@@ -40,6 +44,13 @@ spec:
             timeoutSeconds: 2
             periodSeconds: 10
             failureThreshold: 3
+          resources:
+            requests:
+              memory: 256Mi
+              cpu: 30m
+            limits:
+              memory: 512Mi
+              cpu: 100m
           env:
             - name: DB_NAME
               valueFrom:
@@ -66,6 +77,10 @@ spec:
                 secretKeyRef:
                   name: envs
                   key: DB_PORT
+            - name: DB_SSLMODE
+              value: verify-full
+            - name: DB_SSLROOTCERT
+              value: /etc/postgresql/tls/ca.crt
             - name: SECRET_KEY
               valueFrom:
                 secretKeyRef:
@@ -142,7 +157,14 @@ spec:
                 secretKeyRef:
                   name: envs
                   key: GOOGLE_CLIENT_API_UNIVERSE_DOMAIN
-      
+
+      volumes:
+        - name: postgres-ca
+          secret:
+            secretName: postgres-mobilidade-v2-ca
+            items:
+              - key: ca.crt
+                path: ca.crt
       restartPolicy: Always
 ---
 # Deployment django-q
@@ -180,6 +202,10 @@ spec:
           image: gcr.io/PROJECT_ID/IMAGE_API_DJANGO_Q:TAG
           ports:
             - containerPort: 80
+          volumeMounts:
+            - name: postgres-ca
+              mountPath: /etc/postgresql/tls
+              readOnly: true
           env:
             - name: DB_NAME
               valueFrom:
@@ -206,6 +232,10 @@ spec:
                 secretKeyRef:
                   name: envs
                   key: DB_PORT
+            - name: DB_SSLMODE
+              value: verify-full
+            - name: DB_SSLROOTCERT
+              value: /etc/postgresql/tls/ca.crt
             - name: SECRET_KEY
               valueFrom:
                 secretKeyRef:
@@ -282,13 +312,20 @@ spec:
                 secretKeyRef:
                   name: envs
                   key: GOOGLE_CLIENT_API_UNIVERSE_DOMAIN
-      #          resources:
-      #            requests:
-      #              memory: 64Mi
-      #              cpu: 30m
-      #            limits:
-      #              memory: 256Mi
-      #              cpu: 100m
+          resources:
+            requests:
+              memory: 512Mi
+              cpu: 1000m
+            limits:
+              memory: 1Gi
+              cpu: 2500m
+      volumes:
+        - name: postgres-ca
+          secret:
+            secretName: postgres-mobilidade-v2-ca
+            items:
+              - key: ca.crt
+                path: ca.crt
       restartPolicy: Always
 ---
 # API service

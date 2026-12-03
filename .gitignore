@@ -139,6 +139,7 @@ notebooks/
 
 # dev
 .vscode/
+scripts/
 local_dev/
 dev/scripts/manage_db/fixtures/
 dev/scripts/manage_db/logs/

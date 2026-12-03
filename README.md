@@ -145,6 +145,14 @@ URL base para acessar a aplicação:
 
 Recomenda-se o [pgAdmin](https://www.pgadmin.org/) para gerenciar o banco de dados.
 
+Nos Deployments de produção, a API e o worker montam `ca.crt` do Secret
+`postgres-mobilidade-v2-ca` em `/etc/postgresql/tls/ca.crt` e usam
+`DB_SSLMODE=verify-full`. O Secret precisa existir no mesmo namespace dos pods;
+somente `ca.crt` é projetado no container, nunca `ca.key`. O `DB_HOST` deve ser
+o DNS do serviço de escrita do cluster (`-rw`) e corresponder ao certificado.
+Em desenvolvimento local, o modo SSL padrão é `prefer`; `DB_SSLMODE` e
+`DB_SSLROOTCERT` podem sobrescrever a configuração.
+
 ### Populando o banco de dados
 
 1. Carregue os dados no servidor (pgAdmin web)

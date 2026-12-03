@@ -50,6 +50,18 @@ spec:
                 secretKeyRef:
                   name: envs
                   key: DB_PORT
+            - name: DB_SSLMODE
+              valueFrom:
+                secretKeyRef:
+                  name: envs
+                  key: DB_SSLMODE
+                  optional: true
+            - name: DB_SSLROOTCERT
+              valueFrom:
+                secretKeyRef:
+                  name: envs
+                  key: DB_SSLROOTCERT
+                  optional: true
             - name: SECRET_KEY
               valueFrom:
                 secretKeyRef:
@@ -196,6 +208,18 @@ spec:
                 secretKeyRef:
                   name: envs
                   key: DB_PORT
+            - name: DB_SSLMODE
+              valueFrom:
+                secretKeyRef:
+                  name: envs
+                  key: DB_SSLMODE
+                  optional: true
+            - name: DB_SSLROOTCERT
+              valueFrom:
+                secretKeyRef:
+                  name: envs
+                  key: DB_SSLROOTCERT
+                  optional: true
             - name: SECRET_KEY
               valueFrom:
                 secretKeyRef:
